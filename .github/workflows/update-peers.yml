@@ -157,6 +157,10 @@ jobs:
           body-path: /tmp/pr_body.md
           add-paths: ${{ steps.meta.outputs.add_paths }}
           assignees: rootulp
+          # A PR opened with GITHUB_TOKEN starts no workflows, so
+          # request-reviewers.yml would only reach it in its daily sweep.
+          # Request the designated reviewers here so they see it at once.
+          reviewers: chatton, pippokr
           commit-message: "chore(peers): [medium] refresh ${{ matrix.name }} peers"
           # main requires verified commits. Create the commit through the GitHub
           # API so GitHub signs it, instead of an unsigned local git commit.
